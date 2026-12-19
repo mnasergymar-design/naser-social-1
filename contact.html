@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18"><title>تواصل مع الإدارة | Nasser Social</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+.support-wrap{max-width:900px;margin:30px auto;padding:22px}.support-card{background:#111a2b;border:1px solid #293750;border-radius:18px;padding:20px;margin:16px 0}.support-card label{display:block;margin:12px 0;color:#dce5f4}.support-card input,.support-card textarea{display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:12px;border-radius:10px;border:1px solid #34445f;background:#0a1220;color:#fff;font:inherit}.support-card textarea{min-height:120px;resize:vertical}.support-card button,.support-btn{border:0;border-radius:10px;padding:11px 18px;background:#d7ad55;color:#101827;font-weight:700;cursor:pointer}.support-card button:disabled{opacity:.55}.support-muted{color:#9eacc2;font-size:13px}.support-reply{background:#102b28;border-right:3px solid #45c39a;padding:12px;border-radius:9px;margin-top:12px;white-space:pre-wrap}.support-body{white-space:pre-wrap;line-height:1.8}.support-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.support-error{color:#ff9999}.support-success{color:#72dfb6}.support-nav{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.support-nav a{color:#e5c477}
+</style>
+</head>
+<body><main class="public-page support-wrap">
+<a class="brand-link" href="/"> <span class="brand-mark">N</span>NASSER SOCIAL</a>
+<nav class="public-nav"><a href="/">الرئيسية</a><a href="/about.html">من نحن</a><a href="/privacy.html">الخصوصية</a><a href="/terms.html">الشروط</a></nav>
+<h1>التواصل مع الإدارة</h1><p class="support-muted">أرسل رسالة خاصة إلى إدارة الموقع. لا يستطيع الأعضاء الآخرون رؤية رسائلك أو رد الإدارة.</p>
+<div id="status" role="status" class="support-muted">جارٍ التحقق من تسجيل الدخول...</div>
+<section id="userPanel" class="support-card" hidden>
+<h2>إرسال رسالة جديدة</h2>
+<form id="sendForm"><label>موضوع الرسالة<input name="subject" required minlength="3" maxlength="100" placeholder="مثلاً: مشكلة في الحساب"></label><label>تفاصيل الرسالة<textarea name="body" required minlength="10" maxlength="3000" placeholder="اشرح لنا ما المشكلة..."></textarea></label><button type="submit">إرسال إلى الإدارة</button></form>
+<h2 style="margin-top:28px">رسائلي وردود الإدارة</h2><div id="myMessages"><p class="support-muted">لا توجد رسائل بعد.</p></div>
+</section>
+<section id="adminPanel" class="support-card" hidden><div class="support-row"><h2>صندوق وارد المدير</h2><button id="refreshBtn" type="button">تحديث</button></div><p class="support-muted">هذه القائمة خاصة بحساب المدير المحدد في إعدادات Vercel.</p><div id="inbox"></div></section>
+</main>
+<script type="module" src="/contact.js"></script>
+</body></html>

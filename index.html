@@ -1,0 +1,211 @@
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <title>Nasser Social</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <main class="shell">
+
+    <!-- تسجيل الدخول -->
+    <section id="authView">
+      <header class="brand">
+        <div class="mark">N</div>
+        <div>
+          <h1>NASSER SOCIAL</h1>
+          <p>مساحة خاصة للتواصل</p>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="tabs">
+          <button class="tab active" data-tab="login">تسجيل الدخول</button>
+          <button class="tab" data-tab="register">إنشاء حساب</button>
+        </div>
+
+        <form id="loginForm" class="form">
+          <label>اسم المستخدم
+            <input name="username" required minlength="3" maxlength="20"
+              pattern="[A-Za-z0-9_]+" autocomplete="username" placeholder="username">
+          </label>
+
+          <label>كلمة المرور
+            <input name="password" type="password" required minlength="8" maxlength="72"
+              autocomplete="current-password" placeholder="كلمة المرور">
+          </label>
+
+          <label>الرقم السري PIN (6 أرقام)
+            <input name="pin" type="password" inputmode="numeric" pattern="[0-9]{6}"
+              minlength="6" maxlength="6" autocomplete="one-time-code" placeholder="••••••">
+          </label>
+          <p class="note">إذا كان حسابك قديماً ولم تنشئ PIN من قبل، اتركه فارغاً في أول دخول.</p>
+          <button class="primary" type="submit">دخول</button>
+        </form>
+
+        <form id="registerForm" class="form hidden">
+          <label>اسم المستخدم
+            <input name="username" required minlength="3" maxlength="20"
+              pattern="[A-Za-z0-9_]+" autocomplete="username" placeholder="username">
+          </label>
+
+          <label>الاسم الظاهر
+            <input name="displayName" maxlength="40" placeholder="اسمك داخل الموقع">
+          </label>
+
+          <label>كلمة المرور
+            <input name="password" type="password" required minlength="8"
+              maxlength="72" autocomplete="new-password" placeholder="8 أحرف على الأقل">
+          </label>
+          <label>تأكيد كلمة المرور
+            <input name="confirmPassword" type="password" required minlength="8"
+              maxlength="72" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور">
+          </label>
+          <label>الرقم السري PIN (6 أرقام)
+            <input name="pin" type="password" required inputmode="numeric" pattern="[0-9]{6}"
+              minlength="6" maxlength="6" autocomplete="new-password" placeholder="••••••">
+          </label>
+          <label>تأكيد PIN
+            <input name="confirmPin" type="password" required inputmode="numeric" pattern="[0-9]{6}"
+              minlength="6" maxlength="6" autocomplete="new-password" placeholder="أعد كتابة الرقم السري">
+          </label>
+          <button class="primary" type="submit">إنشاء الحساب</button>
+        </form>
+
+        <form id="pinSetupForm" class="form hidden">
+          <h2 style="margin:0;font-size:17px">إعداد الرقم السري</h2>
+          <p class="note">حسابك موجود مسبقاً. أنشئ PIN من 6 أرقام لإكمال الدخول. لن تُحذف محادثاتك أو أصدقاؤك.</p>
+          <label>الرقم السري الجديد PIN
+            <input name="pin" type="password" required inputmode="numeric" pattern="[0-9]{6}"
+              minlength="6" maxlength="6" autocomplete="new-password" placeholder="••••••">
+          </label>
+          <label>تأكيد PIN
+            <input name="confirmPin" type="password" required inputmode="numeric" pattern="[0-9]{6}"
+              minlength="6" maxlength="6" autocomplete="new-password" placeholder="أعد كتابة الرقم السري">
+          </label>
+          <button class="primary" type="submit">حفظ PIN والمتابعة</button>
+        </form>
+
+        <p id="message" role="status"></p>
+        <p class="note">التسجيل مفتوح للجميع، ولا يحتاج إلى بريد إلكتروني أو رقم هاتف.</p>
+      </section>
+    </section>
+
+    <!-- واجهة الدردشة -->
+    <section id="chatView" class="hidden">
+
+      <header class="chat-header">
+        <div class="chat-brand">
+          <div class="mark">N</div>
+          <div>
+            <h1>NASSER SOCIAL</h1>
+            <p>شبكتك الخاصة</p>
+          </div>
+        </div>
+
+        <button id="logoutBtn" class="logout-btn" type="button">
+          تسجيل الخروج
+        </button>
+      </header>
+
+      <nav class="social-toolbar" aria-label="إدارة الحساب والتواصل">
+        <button type="button" id="friendsBtn">الأصدقاء</button>
+        <button type="button" id="requestsBtn">طلبات الصداقة</button>
+        <button type="button" id="blockedBtn">المحظورون</button>
+        <button type="button" id="profileBtn">ملفي الشخصي</button>
+      </nav>
+
+      <div class="chat-layout">
+
+        <!-- قائمة المحادثات -->
+        <aside class="sidebar">
+          <div class="sidebar-top">
+            <h2>المحادثات</h2>
+            <button id="newChatBtn" type="button" class="new-chat-btn">
+              + محادثة جديدة
+            </button>
+          </div>
+
+          <div class="search-box">
+            <input id="chatSearch" type="search"
+              placeholder="ابحث عن محادثة...">
+          </div>
+
+          <div id="conversationList" class="conversation-list">
+            <div class="empty-state">
+              لا توجد محادثات حتى الآن
+            </div>
+          </div>
+        </aside>
+
+        <!-- مساحة الرسائل -->
+        <section class="messages-panel">
+
+          <div id="chatWelcome" class="chat-welcome">
+            <div class="welcome-icon">N</div>
+            <h2>مرحباً بك في Nasser Social</h2>
+            <p>اختر محادثة من القائمة أو أنشئ محادثة جديدة للبدء.</p>
+          </div>
+
+          <div id="activeConversation" class="hidden">
+
+            <header class="conversation-header">
+              <div>
+                <h2 id="conversationTitle">المحادثة</h2>
+                <p id="conversationSubtitle">Nasser Social</p>
+              </div>
+              <div class="conversation-actions">
+                <button type="button" id="hideConversationBtn">حذف المحادثة لديّ</button>
+                <button type="button" id="blockConversationBtn">حظر العضو</button>
+                <button type="button" id="reportConversationBtn">الإبلاغ عن العضو</button>
+              </div>
+            </header>
+
+            <div id="messagesList" class="messages-list">
+            </div>
+
+            <div id="replyPreview" class="reply-preview hidden">
+              <span id="replyPreviewText"></span>
+              <button type="button" id="cancelReplyBtn" aria-label="إلغاء الرد">×</button>
+            </div>
+            <form id="messageForm" class="message-form">
+              <input id="imageFileInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+              <button type="button" id="attachImageBtn" class="media-btn" title="إرسال صورة">＋ صورة</button>
+              <button type="button" id="recordAudioBtn" class="media-btn" title="تسجيل رسالة صوتية">🎙 صوت</button>
+              <input id="messageInput" type="text"
+                maxlength="5000" autocomplete="off"
+                placeholder="اكتب رسالتك...">
+              <button type="submit" id="sendMessageBtn">إرسال</button>
+            </form>
+            <div id="audioPreview" class="audio-preview hidden">
+              <audio id="audioPreviewPlayer" controls></audio>
+              <button type="button" id="sendAudioPreviewBtn">إرسال الصوت</button>
+              <button type="button" id="cancelAudioPreviewBtn">إلغاء</button>
+            </div>
+            <div id="uploadStatus" class="upload-status hidden" role="status"></div>
+
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <footer class="site-footer">
+    <span>PRIVATE COMMUNITY · 2026</span>
+    <nav aria-label="روابط الموقع">
+      <a href="/about.html">من نحن</a>
+      <a href="/privacy.html">سياسة الخصوصية</a>
+      <a href="/terms.html">شروط الاستخدام</a>
+      <a href="/contact.html">اتصل بنا</a>
+    </nav>
+  </footer>
+
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
